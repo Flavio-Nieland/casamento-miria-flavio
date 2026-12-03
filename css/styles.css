@@ -771,6 +771,65 @@ h2 { font-size: clamp(2rem, 4.5vw, 3rem); margin-bottom: 1.2rem; }
 }
 .faz-voltar:hover { background: var(--indigo); color: var(--paper); }
 
+/* ---- alimentação na fazenda (js/fazenda.js) ---- */
+.ali-dias { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; margin: .4rem 0 1.6rem; }
+.ali-dia { background: var(--linen); border-radius: 10px; padding: .8rem .6rem; text-align: center; }
+.ali-dia__nome { font-weight: 500; letter-spacing: .08em; text-transform: uppercase; font-size: .72rem; color: var(--blue); }
+.ali-dia__prato { font-family: var(--serif); font-size: 1.15rem; color: var(--navy); line-height: 1.15; margin: .2rem 0; }
+.ali-dia__preco { font-size: .85rem; color: var(--taupe); }
+.faz .ali-nota { font-size: .9rem; color: var(--taupe); margin-bottom: .6rem; }
+.ali-trava { display: inline-flex; align-items: center; gap: .3rem; font-size: .75rem; letter-spacing: .04em; color: var(--oliva); font-weight: 500; }
+.ali-trava::before { content: "✓"; font-weight: 600; }
+
+.ali-cartao { border: 1px solid var(--linen-2); border-radius: 12px; padding: 1rem; margin-bottom: .8rem; background: #fff; }
+.ali-cartao--trava { background: var(--linen); border-color: var(--linen); }
+.ali-cartao__topo { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: .7rem; }
+.ali-cartao--trava .ali-cartao__topo { margin-bottom: .3rem; }
+.ali-cartao__nome { font-family: var(--serif); font-size: 1.35rem; color: var(--navy); }
+.ali-cartao__sub { font-size: .95rem; color: var(--taupe); white-space: nowrap; }
+.ali-cartao__dias { font-size: .95rem; color: var(--ink); }
+.ali-botoes { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
+.ali-bt { border: 1.5px solid var(--linen-2); background: var(--paper); border-radius: 10px; padding: .6rem .3rem; cursor: pointer; font-family: var(--sans); color: var(--taupe); line-height: 1.25; }
+.ali-bt b { display: block; font-weight: 500; font-size: .95rem; }
+.ali-bt small { font-size: .74rem; }
+.ali-bt[aria-pressed="true"] { border-color: var(--indigo); background: var(--indigo); color: var(--paper); }
+.ali-bt:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+.ali-qtd { display: flex; align-items: center; gap: 1rem; margin: 0 0 1.4rem; }
+.ali-qtd button { width: 2.6rem; height: 2.6rem; border-radius: 50%; border: 1.5px solid var(--indigo); background: var(--paper); color: var(--indigo); font-size: 1.3rem; cursor: pointer; }
+.ali-qtd b { font-family: var(--serif); font-size: 1.8rem; color: var(--navy); min-width: 2ch; text-align: center; }
+
+.ali-total { margin-top: 1.6rem; padding: 1.2rem 1.2rem 1.3rem; background: var(--navy); color: var(--paper); border-radius: 12px; }
+.ali-total__linha { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.ali-total__rot { font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; color: var(--solitude); }
+.ali-total__valor { font-family: var(--serif); font-size: 2.2rem; line-height: 1; }
+.faz .ali-total__det { font-size: .85rem; color: var(--solitude); margin: .6rem 0 0; }
+.faz-bloco .ali-conta { list-style: none; margin: .9rem 0 0; padding: .7rem 0 0; border-top: 1px solid rgba(255, 255, 255, .18); }
+.faz-bloco .ali-conta li { display: flex; justify-content: space-between; gap: 1rem; padding: .3rem 0; margin: 0; font-size: .95rem; }
+.ali-conta small { display: block; color: var(--solitude); font-size: .8rem; }
+.ali-btn { display: block; width: 100%; margin-top: 1rem; padding: .9rem 1rem; border: 0; border-radius: 999px; background: var(--paper); color: var(--navy); font-family: var(--sans); font-weight: 500; font-size: 1rem; letter-spacing: .04em; cursor: pointer; }
+.ali-btn[disabled] { opacity: .6; cursor: wait; }
+.faz .ali-erro { color: #F2B8A0; font-size: .9rem; margin: .6rem 0 0; }
+
+.ali-pix { margin-top: 1.4rem; padding: 1.4rem 1.2rem; border: 1px solid var(--linen-2); border-radius: 12px; text-align: center; background: #fff; }
+.ali-pix--resumo { text-align: left; }
+.ali-pix h3 { font-family: var(--serif); font-size: 1.5rem; color: var(--navy); margin: 0 0 .2rem; }
+.faz .ali-pix__valor { font-family: var(--serif); font-size: 2rem; color: var(--navy); margin: 0 0 .8rem; }
+.ali-pix__qr { width: 220px; max-width: 70vw; margin: 0 auto 1rem; background: #fff; padding: 8px; }
+.ali-pix__qr svg { width: 100%; height: auto; display: block; }
+.ali-copiar { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: .6rem; padding: .8rem 1rem; border: 1px solid var(--linen-2); border-radius: 10px; background: var(--paper); cursor: pointer; font-family: var(--sans); text-align: left; }
+.ali-copiar__rot { display: block; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--blue); }
+.ali-copiar__txt { display: block; font-size: .8rem; color: var(--ink); word-break: break-all; max-height: 2.6em; overflow: hidden; }
+.faz .ali-copiado { height: 1.3rem; margin: .4rem 0 0; font-size: .85rem; color: var(--oliva); font-weight: 500; }
+.faz-bloco .ali-resumo { list-style: none; margin: .4rem 0 .6rem; padding: 0; }
+.faz-bloco .ali-resumo li { display: flex; justify-content: space-between; gap: 1rem; padding: .5rem 0; margin: 0; border-bottom: 1px dashed var(--linen-2); }
+.faz-bloco .ali-resumo li:last-child { border-bottom: 0; }
+
+@media (max-width: 480px) {
+  .ali-dia__prato { font-size: 1rem; }
+  .ali-bt small { font-size: .68rem; }
+}
+
 /* ---- as duas saídas do modal "Onde" ---- */
 .onde__sub { font-size: .88rem; color: var(--taupe); line-height: 1.55; margin: -.9rem 0 1.6rem; }
 
