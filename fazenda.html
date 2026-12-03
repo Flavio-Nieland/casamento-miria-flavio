@@ -14,7 +14,7 @@
 </head>
 <body>
 
-  <!-- Página sem JS: só chega aqui quem confirmou presença e fica hospedado na fazenda. -->
+  <!-- Só chega aqui quem confirmou presença e fica hospedado na fazenda (nomes em ?n=…&n=…). -->
   <nav class="nav nav--simples">
     <a class="nav__brand" href="index.html">M <span class="amp">&amp;</span> F</a>
     <ul class="nav__links">
@@ -36,10 +36,17 @@
       <div class="section__inner">
 
         <div class="faz-bloco">
-          <p class="eyebrow">Quando</p>
           <h2>Check-in e check-out</h2>
           <p>A hospedagem começa na <strong>sexta-feira, 05 de março de 2027</strong>, a partir das 14h, e vai até o <strong>domingo, 07 de março</strong>, com saída até as 12h.</p>
           <p>O casamento é no <strong>sábado, 06 de março</strong>. A cerimônia e a festa acontecem na própria fazenda, então ninguém precisa se preocupar com deslocamento no dia.</p>
+        </div>
+
+        <div class="faz-bloco" id="alimentacao">
+          <h2>Alimentação</h2>
+          <p>As refeições fora da festa serão repassadas à parte. O pagamento é proporcional à quantidade de dias que você irá ficar. Para saber o valor basta selecionar quais dias cada pessoa irá ficar e o valor total e QR Code do pagamento serão gerados automaticamente.</p>
+          <div class="ali-dias" id="aliDias"></div>
+          <div id="aliSelecao"><p class="ali-nota">Carregando…</p></div>
+          <div id="aliFim"></div>
         </div>
 
         <div class="faz-bloco">
@@ -84,5 +91,7 @@
     <p class="footer__date">06 . 03 . 2027</p>
   </footer>
 
+  <script src="js/qrcode.min.js"></script>
+  <script src="js/fazenda.js"></script>
 </body>
 </html>

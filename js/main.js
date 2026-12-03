@@ -381,8 +381,14 @@ async function enviarRsvp(ev) {
     const dados = await resposta.json();
     if (!dados.ok) throw new Error(dados.erro || 'falhou');
 
-    // todo mundo da seleção fica na fazenda: a página de hospedagem assume daqui
-    if (dados.fazenda) { window.location.href = 'fazenda.html'; return; }
+    // todo mundo da seleção fica na fazenda: a página de hospedagem assume daqui,
+    // com os nomes na URL para a escolha dos dias de alimentação de cada um
+    if (dados.fazenda) {
+      const qs = new URLSearchParams();
+      selecionados.forEach((c) => qs.append('n', c.nome));
+      window.location.href = 'fazenda.html?' + qs.toString();
+      return;
+    }
 
     agradecer(selecionados.map((c) => c.rotulo));
     selecionados = [];
