@@ -84,8 +84,12 @@ function cartao(c, i) {
   return `
     <div class="ali-cartao">
       <div class="ali-cartao__topo"><span class="ali-cartao__nome">${escapa(c.rotulo)}</span><span class="ali-cartao__sub">${brl(subtotal(c))}</span></div>
-      <div class="ali-botoes">${DIAS.map((d) => `
-        <button type="button" class="ali-bt" data-c="${i}" data-d="${d.id}" aria-pressed="${c.dias.has(d.id)}"><b>${d.curto}</b><small>${d.prato}</small></button>`).join('')}
+      <div class="ali-lista" role="group" aria-label="Dias de ${escapa(c.rotulo)}">${DIAS.map((d) => `
+        <button type="button" role="checkbox" class="ali-item" data-c="${i}" data-d="${d.id}" aria-checked="${c.dias.has(d.id)}">
+          <span class="ali-item__caixa" aria-hidden="true">✓</span>
+          <span class="ali-item__txt"><b>${d.nome}</b><small>${d.prato}</small></span>
+          <span class="ali-item__preco">${c.dias.has(d.id) ? '' : '+ '}${brl(d.preco)}</span>
+        </button>`).join('')}
       </div>
     </div>`;
 }
@@ -158,7 +162,8 @@ function render() {
     <div class="ali-qtd">
       <button type="button" data-qtd="-1" aria-label="Menos uma pessoa">−</button><b>${qtd}</b><button type="button" data-qtd="1" aria-label="Mais uma pessoa">+</button>
     </div>` : '';
-  elSelecao.innerHTML = topo + grupo.map(cartao).join('');
+  const dica = pendentes().length ? '<p class="ali-dica">Marque os dias em que cada pessoa vai comer com a gente</p>' : '';
+  elSelecao.innerHTML = topo + dica + grupo.map(cartao).join('');
   renderFim();
 }
 
@@ -254,6 +259,7 @@ document.getElementById('alimentacao').addEventListener('click', (e) => {
     const c = grupo[Number(bt.dataset.c)];
     if (c.dias.has(bt.dataset.d)) c.dias.delete(bt.dataset.d); else c.dias.add(bt.dataset.d);
     render();
+    elSelecao.querySelector(`[data-c="${bt.dataset.c}"][data-d="${bt.dataset.d}"]`)?.focus({ preventScroll: true });
     return;
   }
   const mais = e.target.closest('[data-qtd]');
