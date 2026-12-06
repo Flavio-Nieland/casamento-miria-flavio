@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- PROTÓTIPO DESCARTÁVEL — não vai para o site. 5 variantes do seletor de dias da alimentação
+       (fazenda.html), trocadas por ?variant=A..E e pela barra preta no rodapé. Nada é gravado. -->
+  <title>PROTÓTIPO seletor de dias — Miriã &amp; Flávio</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    body { padding-bottom: 6rem; }
+    .pv-dica { display: flex; align-items: center; gap: .45rem; font-size: .88rem; color: var(--blue); margin: 0 0 .9rem; }
+    .pv-dica::before { content: ""; width: 18px; height: 18px; flex: none; background: var(--blue);
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 11V5.5a1.5 1.5 0 0 1 3 0V11m0-1.5a1.5 1.5 0 0 1 3 0V11m0-.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L4.3 15a1.5 1.5 0 0 1 2.4-1.8L9 15'/%3E%3C/svg%3E") center/contain no-repeat;
+              mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 11V5.5a1.5 1.5 0 0 1 3 0V11m0-1.5a1.5 1.5 0 0 1 3 0V11m0-.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L4.3 15a1.5 1.5 0 0 1 2.4-1.8L9 15'/%3E%3C/svg%3E") center/contain no-repeat; }
+    .pulsa { animation: pv-pulsa .45s ease; }
+    @keyframes pv-pulsa { 0% { transform: scale(1); } 40% { transform: scale(1.12); color: var(--indigo); } 100% { transform: scale(1); } }
+    .ali-cartao__sub { display: inline-block; transition: color .2s; }
+    .ali-cartao__sub b { color: var(--navy); font-weight: 500; }
+    button { -webkit-tap-highlight-color: transparent; }
+
+    /* ---------- A · Lista de marcar ---------- */
+    .pa-lista { display: grid; gap: .45rem; }
+    .pa-item { display: flex; align-items: center; gap: .85rem; width: 100%; padding: .8rem .9rem; border: 1.5px solid var(--linen-2);
+      border-radius: 10px; background: #fff; cursor: pointer; font-family: var(--sans); text-align: left; color: var(--ink); transition: border-color .15s, background .15s; }
+    .pa-item:hover { border-color: var(--solitude); background: var(--paper); }
+    .pa-caixa { width: 24px; height: 24px; flex: none; border: 2px solid var(--solitude); border-radius: 6px; display: grid; place-items: center; color: transparent; font-size: .9rem; font-weight: 600; transition: all .15s; }
+    .pa-txt { flex: 1; line-height: 1.25; }
+    .pa-txt b { display: block; font-weight: 500; font-size: .98rem; color: var(--navy); }
+    .pa-txt small { color: var(--taupe); font-size: .82rem; }
+    .pa-preco { font-size: .92rem; color: var(--taupe); white-space: nowrap; }
+    .pa-item[aria-checked="true"] { border-color: var(--indigo); background: var(--linen); }
+    .pa-item[aria-checked="true"] .pa-caixa { background: var(--indigo); border-color: var(--indigo); color: var(--paper); }
+    .pa-item[aria-checked="true"] .pa-preco { color: var(--navy); font-weight: 500; }
+
+    /* ---------- B · Chips + / ✓ ---------- */
+    .pb-chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .pb-chip { display: inline-flex; align-items: center; gap: .55rem; padding: .55rem 1rem .55rem .55rem; border-radius: 999px; cursor: pointer;
+      border: 1.5px dashed var(--solitude); background: transparent; color: var(--indigo); font-family: var(--sans); font-size: .95rem; transition: all .15s; }
+    .pb-chip:hover { border-style: solid; background: var(--paper); }
+    .pb-ico { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--linen); color: var(--indigo); font-size: 1.05rem; line-height: 1; transition: all .15s; }
+    .pb-chip small { color: var(--taupe); font-size: .82rem; }
+    .pb-chip[aria-pressed="true"] { border: 1.5px solid var(--indigo); background: var(--indigo); color: var(--paper); }
+    .pb-chip[aria-pressed="true"] .pb-ico { background: var(--paper); color: var(--indigo); font-size: .85rem; font-weight: 600; }
+    .pb-chip[aria-pressed="true"] small { color: var(--solitude); }
+    .pb-conta { margin: .8rem 0 0; font-size: .88rem; color: var(--taupe); }
+    .pb-conta b { color: var(--navy); font-weight: 500; }
+
+    /* ---------- C · Calendário ---------- */
+    .pc-mes { font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--blue); font-weight: 500; margin: 0 0 .5rem; }
+    .pc-semana { display: grid; grid-template-columns: repeat(3, 1fr); }
+    .pc-cel { position: relative; padding: 0 .25rem; }
+    .pc-cel::before { content: ""; position: absolute; top: 50%; height: 34%; transform: translateY(-50%); background: var(--linen-2); z-index: 0; display: none; }
+    .pc-cel.liga-esq::before, .pc-cel.liga-dir::before { display: block; }
+    .pc-cel.liga-esq::before { left: 0; right: 50%; }
+    .pc-cel.liga-dir::before { left: 50%; right: 0; }
+    .pc-cel.liga-esq.liga-dir::before { left: 0; right: 0; }
+    .pc-dia { position: relative; z-index: 1; width: 100%; padding: .7rem .3rem .75rem; border-radius: 14px; border: 1.5px solid var(--linen-2); background: #fff;
+      cursor: pointer; font-family: var(--sans); color: var(--ink); text-align: center; transition: all .15s; }
+    .pc-dia:hover { border-color: var(--solitude); }
+    .pc-sem { display: block; font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--blue); font-weight: 500; }
+    .pc-num { display: block; font-family: var(--serif); font-size: 2.3rem; line-height: 1; color: var(--navy); margin: .15rem 0 .2rem; }
+    .pc-prato { display: block; font-size: .74rem; color: var(--taupe); line-height: 1.2; min-height: 2.4em; }
+    .pc-preco { display: block; font-size: .8rem; color: var(--navy); margin-top: .25rem; }
+    .pc-dia[aria-pressed="true"] .pc-preco { color: var(--paper); }
+    .pc-marca { position: absolute; top: .45rem; right: .45rem; width: 20px; height: 20px; border-radius: 50%; border: 1.5px dashed var(--solitude); display: grid; place-items: center; font-size: .7rem; color: transparent; }
+    .pc-dia[aria-pressed="true"] { background: var(--indigo); border-color: var(--indigo); }
+    .pc-dia[aria-pressed="true"] .pc-sem { color: var(--solitude); }
+    .pc-dia[aria-pressed="true"] .pc-num { color: var(--paper); }
+    .pc-dia[aria-pressed="true"] .pc-prato { color: var(--sage-lt); }
+    .pc-dia[aria-pressed="true"] .pc-marca { border: 0; background: var(--paper); color: var(--indigo); font-weight: 700; }
+
+    /* ---------- D · Quadro do grupo ---------- */
+    .pd-quadro { border: 1px solid var(--linen-2); border-radius: 12px; background: #fff; overflow: hidden; }
+    .pd-cab, .pd-linha { display: grid; grid-template-columns: repeat(3, 1fr); }
+    .pd-cab { background: var(--linen); }
+    .pd-col { padding: .8rem .4rem; text-align: center; }
+    .pd-col b { display: block; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--blue); font-weight: 500; }
+    .pd-col span { display: block; font-family: var(--serif); font-size: 1.05rem; color: var(--navy); line-height: 1.15; margin: .15rem 0; }
+    .pd-col small { color: var(--taupe); font-size: .8rem; }
+    .pd-todos { margin-top: .45rem; padding: .25rem .7rem; border-radius: 999px; border: 1px solid var(--solitude); background: var(--paper); color: var(--indigo); font-family: var(--sans); font-size: .75rem; cursor: pointer; }
+    .pd-todos:hover { border-color: var(--indigo); }
+    .pd-pessoa { border-top: 1px solid var(--linen-2); padding: .7rem 0 .8rem; }
+    .pd-nome { display: flex; justify-content: space-between; gap: 1rem; padding: 0 1rem .4rem; }
+    .pd-nome span:first-child { font-family: var(--serif); font-size: 1.2rem; color: var(--navy); }
+    .pd-nome span:last-child { font-size: .92rem; color: var(--taupe); }
+    .pd-cel { display: grid; place-items: center; }
+    .pd-bt { width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--solitude); background: #fff; cursor: pointer; display: grid; place-items: center; color: transparent; font-size: 1.2rem; font-weight: 600; transition: all .15s; }
+    .pd-bt:hover { border-color: var(--indigo); background: var(--paper); color: var(--solitude); }
+    .pd-bt[aria-checked="true"] { background: var(--indigo); border-color: var(--indigo); color: var(--paper); }
+
+    /* ---------- E · Combinações prontas ---------- */
+    .pe-ops { display: grid; gap: .4rem; }
+    .pe-op { display: flex; align-items: center; gap: .8rem; width: 100%; padding: .75rem .9rem; border: 1.5px solid var(--linen-2); border-radius: 10px; background: #fff;
+      cursor: pointer; font-family: var(--sans); text-align: left; color: var(--ink); transition: all .15s; }
+    .pe-op:hover { border-color: var(--solitude); }
+    .pe-radio { width: 20px; height: 20px; flex: none; border-radius: 50%; border: 2px solid var(--solitude); position: relative; }
+    .pe-txt { flex: 1; line-height: 1.25; }
+    .pe-txt b { display: block; font-weight: 500; color: var(--navy); font-size: .97rem; }
+    .pe-txt small { color: var(--taupe); font-size: .8rem; }
+    .pe-val { font-size: .92rem; color: var(--taupe); white-space: nowrap; }
+    .pe-op[aria-checked="true"] { border-color: var(--indigo); background: var(--linen); }
+    .pe-op[aria-checked="true"] .pe-radio { border-color: var(--indigo); }
+    .pe-op[aria-checked="true"] .pe-radio::after { content: ""; position: absolute; inset: 3px; border-radius: 50%; background: var(--indigo); }
+    .pe-op[aria-checked="true"] .pe-val { color: var(--navy); font-weight: 500; }
+    .pe-livre { display: flex; gap: .4rem; flex-wrap: wrap; padding: .7rem .9rem .3rem 2.8rem; }
+    .pe-dia { padding: .4rem .85rem; border-radius: 999px; border: 1.5px solid var(--solitude); background: #fff; color: var(--indigo); font-family: var(--sans); font-size: .88rem; cursor: pointer; }
+    .pe-dia[aria-pressed="true"] { background: var(--indigo); border-color: var(--indigo); color: var(--paper); }
+    .pe-dia[aria-pressed="true"]::before { content: "✓ "; }
+
+    /* ---------- barra do protótipo (fora do design) ---------- */
+    .pv-barra { position: fixed; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 99;
+      display: flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: .3rem .8rem; max-width: calc(100vw - 24px);
+      padding: .45rem .7rem; border-radius: 18px; background: #111; color: #fff; font: 13px/1.3 system-ui, sans-serif; box-shadow: 0 6px 24px rgba(0,0,0,.35); }
+    .pv-barra button { background: #2a2a2a; color: #fff; border: 0; border-radius: 8px; padding: .3rem .55rem; font: inherit; cursor: pointer; }
+    .pv-barra button[aria-pressed="true"] { background: #f5d76e; color: #111; }
+    .pv-barra .pv-rot { min-width: 13.5rem; text-align: center; font-weight: 600; }
+    .pv-barra .pv-grupo { display: flex; align-items: center; gap: .25rem; color: #aaa; }
+    .pv-sep { width: 1px; height: 18px; background: #444; }
+    @media (max-width: 560px) { .pv-sep { display: none; } .pv-barra .pv-rot { min-width: 0; } }
+  </style>
+</head>
+<body>
+
+  <nav class="nav nav--simples">
+    <a class="nav__brand" href="index.html">M <span class="amp">&amp;</span> F</a>
+    <ul class="nav__links"><li><a href="index.html">Voltar ao site</a></li></ul>
+  </nav>
+
+  <main>
+    <section class="section faz">
+      <div class="section__inner">
+        <div class="faz-bloco" id="alimentacao">
+          <h2>Alimentação</h2>
+          <p>As refeições fora da festa serão repassadas à parte. O pagamento é proporcional à quantidade de dias que você irá ficar. Para saber o valor basta selecionar quais dias cada pessoa irá ficar e o valor total e QR Code do pagamento serão gerados automaticamente.</p>
+          <div class="ali-dias" id="aliDias"></div>
+          <div id="aliSelecao"></div>
+          <div id="aliFim"></div>
+        </div>
+        <div class="faz-bloco">
+          <p class="eyebrow">Onde</p>
+          <h2>Como chegar</h2>
+          <p>Fazenda Brisa do Mar<br>Estrada Geral do Maciambú<br>Palhoça — SC, 88130-000</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="pv-barra" role="toolbar" aria-label="Protótipo">
+    <span class="pv-grupo"><button type="button" data-nav="-1" aria-label="Variante anterior">←</button><span class="pv-rot" id="pvRot"></span><button type="button" data-nav="1" aria-label="Próxima variante">→</button></span>
+    <span class="pv-sep"></span>
+    <span class="pv-grupo">pessoas <button type="button" data-pessoas="1">1</button><button type="button" data-pessoas="2">2</button><button type="button" data-pessoas="4">4</button></span>
+    <span class="pv-sep"></span>
+    <span class="pv-grupo">início <button type="button" data-inicio="todos">todos</button><button type="button" data-inicio="nenhum">nenhum</button></span>
+  </div>
+
+<script>
+// Mesmos dias/preços do js/fazenda.js
+const DIAS = [
+  { id: 'sex', curto: 'Sex', nome: 'Sexta',   num: '05', prato: 'Massas',                             preco: 58 },
+  { id: 'sab', curto: 'Sáb', nome: 'Sábado',  num: '06', prato: 'Café da manhã + Almoço tradicional', preco: 116 },
+  { id: 'dom', curto: 'Dom', nome: 'Domingo', num: '07', prato: 'Café da manhã + Churrasco',          preco: 116 },
+];
+const VARIANTES = [
+  { k: 'A', nome: 'Lista de marcar' },
+  { k: 'B', nome: 'Chips + / ✓' },
+  { k: 'C', nome: 'Calendário' },
+  { k: 'D', nome: 'Quadro do grupo' },
+  { k: 'E', nome: 'Combinações prontas' },
+];
+const NOMES = ['Flávio Nieland da Silva', 'Miriã Sanchini', 'Convidado 3', 'Convidado 4'];
+const PRESETS = [
+  { rot: 'Os três dias', dias: ['sex', 'sab', 'dom'] },
+  { rot: 'Sábado e domingo', dias: ['sab', 'dom'] },
+  { rot: 'Sexta e sábado', dias: ['sex', 'sab'] },
+  { rot: 'Só o sábado', dias: ['sab'] },
+  { rot: 'Nenhum dia', dias: [] },
+];
+
+const qs = new URLSearchParams(location.search);
+let variante = (qs.get('variant') || 'A').toUpperCase();
+if (!VARIANTES.some((v) => v.k === variante)) variante = 'A';
+let pessoas = Number(qs.get('pessoas')) || 2;
+let inicio = qs.get('inicio') === 'nenhum' ? 'nenhum' : 'todos';
+let grupo = [];
+let livre = new Set();      // E: quem abriu "outra combinação"
+let pulsar = null;          // índice do convidado cujo subtotal pulsa
+
+const brl = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+const subtotal = (c) => DIAS.reduce((s, d) => s + (c.dias.has(d.id) ? d.preco : 0), 0);
+const textoDias = (c) => (c.dias.size ? DIAS.filter((d) => c.dias.has(d.id)).map((d) => d.curto).join(', ') : 'nenhum dia');
+const mesmo = (set, arr) => set.size === arr.length && arr.every((d) => set.has(d));
+
+function montaGrupo() {
+  grupo = NOMES.slice(0, pessoas).map((n) => ({ rotulo: n, dias: new Set(inicio === 'todos' ? DIAS.map((d) => d.id) : []) }));
+  livre = new Set();
+}
+
+const cardsTopo = () => DIAS.map((d) => `
+  <div class="ali-dia"><div class="ali-dia__nome">${d.nome}</div><div class="ali-dia__prato">${d.prato}</div><div class="ali-dia__preco">${brl(d.preco)} por pessoa</div></div>`).join('');
+
+const sub = (c, i) => `<span class="ali-cartao__sub${pulsar === i ? ' pulsa' : ''}"><b>${brl(subtotal(c))}</b></span>`;
+const topo = (c, i) => `<div class="ali-cartao__topo"><span class="ali-cartao__nome">${c.rotulo}</span>${sub(c, i)}</div>`;
+
+/* ---------- variantes ---------- */
+const R = {
+  A: () => `<p class="pv-dica">Marque os dias em que cada pessoa vai comer com a gente</p>` + grupo.map((c, i) => `
+    <div class="ali-cartao">${topo(c, i)}
+      <div class="pa-lista" role="group" aria-label="Dias de ${c.rotulo}">${DIAS.map((d) => `
+        <button type="button" role="checkbox" class="pa-item" data-c="${i}" data-d="${d.id}" aria-checked="${c.dias.has(d.id)}">
+          <span class="pa-caixa">✓</span>
+          <span class="pa-txt"><b>${d.nome}</b><small>${d.prato}</small></span>
+          <span class="pa-preco">${c.dias.has(d.id) ? '' : '+ '}${brl(d.preco)}</span>
+        </button>`).join('')}
+      </div>
+    </div>`).join(''),
+
+  B: () => `<p class="pv-dica">Toque para incluir ou tirar cada dia — dá para combinar como quiser</p>` + grupo.map((c, i) => {
+    const marcados = DIAS.filter((d) => c.dias.has(d.id));
+    const conta = marcados.length
+      ? marcados.map((d) => d.nome).join(' + ') + ' = <b>' + brl(subtotal(c)) + '</b>'
+      : 'Nenhum dia marcado = <b>' + brl(0) + '</b>';
+    return `
+    <div class="ali-cartao">${topo(c, i)}
+      <div class="pb-chips">${DIAS.map((d) => `
+        <button type="button" class="pb-chip" data-c="${i}" data-d="${d.id}" aria-pressed="${c.dias.has(d.id)}">
+          <span class="pb-ico">${c.dias.has(d.id) ? '✓' : '+'}</span><span>${d.nome} <small>${brl(d.preco)}</small></span>
+        </button>`).join('')}
+      </div>
+      <p class="pb-conta">${conta}</p>
+    </div>`;
+  }).join(''),
+
+  C: () => `<p class="pv-dica">Toque nas datas em que cada pessoa vai estar com a gente</p>` + grupo.map((c, i) => `
+    <div class="ali-cartao">${topo(c, i)}
+      <p class="pc-mes">Março de 2027</p>
+      <div class="pc-semana">${DIAS.map((d, j) => {
+        const on = c.dias.has(d.id);
+        const esq = on && j > 0 && c.dias.has(DIAS[j - 1].id);
+        const dir = on && j < DIAS.length - 1 && c.dias.has(DIAS[j + 1].id);
+        return `<div class="pc-cel${esq ? ' liga-esq' : ''}${dir ? ' liga-dir' : ''}">
+          <button type="button" class="pc-dia" data-c="${i}" data-d="${d.id}" aria-pressed="${on}" aria-label="${d.nome}, ${d.prato}, ${brl(d.preco)}">
+            <span class="pc-marca">✓</span><span class="pc-sem">${d.curto}</span><span class="pc-num">${d.num}</span><span class="pc-prato">${d.prato}</span><span class="pc-preco">${brl(d.preco)}</span>
+          </button></div>`;
+      }).join('')}
+      </div>
+    </div>`).join(''),
+
+  D: () => `<p class="pv-dica">Marque quem come em cada dia</p>
+    <div class="pd-quadro">
+      <div class="pd-cab">${DIAS.map((d) => `
+        <div class="pd-col"><b>${d.nome}</b><span>${d.prato}</span><small>${brl(d.preco)}</small>
+          ${grupo.length > 1 ? `<br><button type="button" class="pd-todos" data-todos="${d.id}">${grupo.every((c) => c.dias.has(d.id)) ? 'tirar todos' : 'marcar todos'}</button>` : ''}
+        </div>`).join('')}
+      </div>
+      ${grupo.map((c, i) => `
+      <div class="pd-pessoa">
+        <div class="pd-nome"><span>${c.rotulo}</span>${sub(c, i)}</div>
+        <div class="pd-linha">${DIAS.map((d) => `
+          <div class="pd-cel"><button type="button" role="checkbox" class="pd-bt" data-c="${i}" data-d="${d.id}" aria-checked="${c.dias.has(d.id)}" aria-label="${c.rotulo} — ${d.nome}">✓</button></div>`).join('')}
+        </div>
+      </div>`).join('')}
+    </div>`,
+
+  E: () => `<p class="pv-dica">Escolha a combinação de dias de cada pessoa</p>` + grupo.map((c, i) => {
+    const achado = PRESETS.findIndex((p) => mesmo(c.dias, p.dias));
+    const aberto = livre.has(i) || achado < 0;
+    return `
+    <div class="ali-cartao">${topo(c, i)}
+      <div class="pe-ops" role="radiogroup" aria-label="Dias de ${c.rotulo}">${PRESETS.map((p, k) => `
+        <button type="button" role="radio" class="pe-op" data-c="${i}" data-preset="${k}" aria-checked="${!aberto && achado === k}">
+          <span class="pe-radio"></span>
+          <span class="pe-txt"><b>${p.rot}</b>${p.dias.length ? '' : '<small>não vai comer na fazenda</small>'}</span>
+          <span class="pe-val">${brl(p.dias.reduce((s, id) => s + DIAS.find((d) => d.id === id).preco, 0))}</span>
+        </button>`).join('')}
+        <button type="button" role="radio" class="pe-op" data-c="${i}" data-livre aria-checked="${aberto}">
+          <span class="pe-radio"></span><span class="pe-txt"><b>Outra combinação</b><small>escolher dia a dia</small></span>
+        </button>
+        ${aberto ? `<div class="pe-livre">${DIAS.map((d) => `<button type="button" class="pe-dia" data-c="${i}" data-d="${d.id}" aria-pressed="${c.dias.has(d.id)}">${d.nome}</button>`).join('')}</div>` : ''}
+      </div>
+    </div>`;
+  }).join(''),
+};
+
+/* ---------- total (igual ao site, sem gravar) ---------- */
+function renderFim() {
+  const t = grupo.reduce((s, c) => s + subtotal(c), 0);
+  document.getElementById('aliFim').innerHTML = `
+    <div class="ali-total">
+      <div class="ali-total__linha"><span class="ali-total__rot">Total a pagar</span><span class="ali-total__valor${pulsar !== null ? ' pulsa' : ''}">${brl(t)}</span></div>
+      <ul class="ali-conta">${grupo.map((c) => `<li><span>${c.rotulo} <small>${textoDias(c)}</small></span><span>${brl(subtotal(c))}</span></li>`).join('')}</ul>
+      <button type="button" class="ali-btn" id="aliConfirmar">Confirmar dias</button>
+      <p class="ali-erro" id="aliErro" aria-live="polite"></p>
+    </div>`;
+}
+
+function render(foco) {
+  document.getElementById('aliDias').innerHTML = cardsTopo();
+  document.getElementById('aliDias').style.display = (variante === 'D' || variante === 'C') ? 'none' : '';
+  document.getElementById('aliSelecao').innerHTML = R[variante]();
+  renderFim();
+  pulsar = null;
+  if (foco) document.querySelector(foco)?.focus({ preventScroll: true });
+  const v = VARIANTES.find((x) => x.k === variante);
+  document.getElementById('pvRot').textContent = `${v.k} — ${v.nome}`;
+  document.querySelectorAll('[data-pessoas]').forEach((b) => b.setAttribute('aria-pressed', Number(b.dataset.pessoas) === pessoas));
+  document.querySelectorAll('[data-inicio]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.inicio === inicio));
+}
+
+function salvaUrl() {
+  const p = new URLSearchParams(location.search);
+  p.set('variant', variante); p.set('pessoas', pessoas); p.set('inicio', inicio);
+  history.replaceState(null, '', '?' + p.toString());
+}
+
+function navega(passo) {
+  const i = VARIANTES.findIndex((v) => v.k === variante);
+  variante = VARIANTES[(i + passo + VARIANTES.length) % VARIANTES.length].k;
+  salvaUrl(); render();
+}
+
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('button');
+  if (!t) return;
+  if (t.dataset.nav) return navega(Number(t.dataset.nav));
+  if (t.dataset.pessoas) { pessoas = Number(t.dataset.pessoas); montaGrupo(); salvaUrl(); return render(); }
+  if (t.dataset.inicio) { inicio = t.dataset.inicio; montaGrupo(); salvaUrl(); return render(); }
+  if (t.id === 'aliConfirmar') { document.getElementById('aliErro').textContent = 'Protótipo: nada é gravado.'; return; }
+  if (t.dataset.todos) {
+    const d = t.dataset.todos;
+    const todos = grupo.every((c) => c.dias.has(d));
+    grupo.forEach((c) => (todos ? c.dias.delete(d) : c.dias.add(d)));
+    pulsar = -1;
+    return render(`[data-todos="${d}"]`);
+  }
+  const i = Number(t.dataset.c);
+  if (t.dataset.preset !== undefined) {
+    grupo[i].dias = new Set(PRESETS[Number(t.dataset.preset)].dias);
+    livre.delete(i); pulsar = i;
+    return render(`[data-c="${i}"][data-preset="${t.dataset.preset}"]`);
+  }
+  if (t.dataset.livre !== undefined) { livre.add(i); return render(`[data-c="${i}"][data-livre]`); }
+  if (t.dataset.d) {
+    const c = grupo[i];
+    if (c.dias.has(t.dataset.d)) c.dias.delete(t.dataset.d); else c.dias.add(t.dataset.d);
+    if (variante === 'E') livre.add(i);
+    pulsar = i;
+    return render(`[data-c="${i}"][data-d="${t.dataset.d}"]`);
+  }
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.target.closest('input, textarea, [contenteditable]')) return;
+  if (e.key === 'ArrowLeft') navega(-1);
+  if (e.key === 'ArrowRight') navega(1);
+});
+
+montaGrupo();
+render();
+</script>
+</body>
+</html>
